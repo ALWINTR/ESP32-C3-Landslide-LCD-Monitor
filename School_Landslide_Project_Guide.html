@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Landslide Detector - School Science Project Guide</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm 12mm 15mm;
+      @bottom-right {
+        content: "Page " counter(page);
+        font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "Smart Landslide Early Warning System - School Science Project";
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.5;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 265mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Header */
+    .header-card {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white;
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .header-title {
+      font-size: 19pt;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .header-sub {
+      font-size: 10pt;
+      color: #bfdbfe;
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .card.blue {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .card.green {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .card.yellow {
+      border-color: #fde047;
+      background: #fefce8;
+    }
+
+    .card.red {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    h2 {
+      font-size: 12.5pt;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 10pt;
+      color: #0f172a;
+      margin-top: 8px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    /* Hero Component Grid */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px 0;
+    }
+
+    .comp-box {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .comp-emoji {
+      font-size: 24pt;
+      margin-bottom: 4px;
+    }
+
+    .comp-name {
+      font-weight: 800;
+      color: #1e3a8a;
+      font-size: 8.5pt;
+      margin-bottom: 2px;
+    }
+
+    .comp-role {
+      font-size: 7.5pt;
+      color: #64748b;
+      line-height: 1.2;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.5pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* LCD Screen Display */
+    .screen-container {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin: 10px 0;
+    }
+
+    .screen-box {
+      text-align: center;
+    }
+
+    .screen-label {
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .lcd {
+      background: #0f172a;
+      color: #38bdf8;
+      border: 3px solid #334155;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: 'Consolas', monospace;
+      font-size: 11pt;
+      font-weight: bold;
+      letter-spacing: 2px;
+      display: inline-block;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.7);
+    }
+
+    .lcd.red-alert {
+      color: #f87171;
+      border-color: #ef4444;
+      background: #180909;
+    }
+
+    /* Speech box */
+    .speech-box {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+
+    .speech-title {
+      color: #b45309;
+      font-weight: 800;
+      font-size: 9.5pt;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qa-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 8px;
+    }
+
+    .qa-q {
+      font-weight: 800;
+      color: #1e3a8a;
+      font-size: 8.5pt;
+      margin-bottom: 3px;
+    }
+
+    .qa-a {
+      font-size: 8.5pt;
+      color: #334155;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: INTRO & PROBLEM ==================== -->
+  <div class="page">
+    <div class="header-card">
+      <div class="badge">&#11088; School Science Fair &amp; Exhibition Project Guide &#11088;</div>
+      <h1 class="header-title">Smart Landslide Early Warning System</h1>
+      <div class="header-sub">An Easy-to-Understand Safety Device for Mountain Villages &amp; Highways</div>
+    </div>
+
+    <h2>&#128507; 1. What is a Landslide? (The Sandcastle Secret)</h2>
+    <div class="card blue">
+      <p>
+        Have you ever built a <strong>sandcastle at the beach</strong>? 
+      </p>
+      <ul style="margin-left: 18px; margin-bottom: 6px;">
+        <li>When the sand is <em>just slightly damp</em>, it sticks together and stands tall and strong! &#127952;</li>
+        <li>But when a giant ocean wave hits and <em>soaks the sand completely with water</em>, the castle turns into runny liquid mud and collapses instantly! &#127754;</li>
+      </ul>
+      <p style="margin-bottom: 0;">
+        <strong>That is exactly what a landslide is!</strong> When heavy monsoon rain pours over mountains for days, the soil absorbs so much water that it loses all its grip. Heavy mud and rocks slide down the mountain at highway speeds, destroying houses and blocking roads.
+      </p>
+    </div>
+
+    <h2>&#127919; 2. What Does Our Project Do?</h2>
+    <p>
+      Our project acts like a <strong>24/7 robotic guard</strong> sitting on the mountainside:
+    </p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px 0;">
+      <div class="card green" style="margin-bottom:0;">
+        <strong style="color:#166534; font-size:9.5pt;">&#9989; When Weather is Safe:</strong>
+        <p style="font-size:8.5pt; margin-top:4px; margin-bottom:0;">
+          The screen shows <code>LANDSLIDE STATUS: NOT DETECTED</code>. The buzzer is quiet and peaceful.
+        </p>
+      </div>
+      <div class="card red" style="margin-bottom:0;">
+        <strong style="color:#991b1b; font-size:9.5pt;">&#9888; When Landslide is Imminent:</strong>
+        <p style="font-size:8.5pt; margin-top:4px; margin-bottom:0;">
+          The screen switches to <code>** DETECTED! **</code> and the buzzer sounds a loud emergency siren to warn people to run to safety!
+        </p>
+      </div>
+    </div>
+
+    <h2>&#129302; 3. Meet the 4 Project Friends (Hardware Parts)</h2>
+    <p>We built this smart system using 4 simple parts connected together:</p>
+
+    <div class="comp-grid">
+      <div class="comp-box">
+        <div class="comp-emoji">&#129504;</div>
+        <div class="comp-name">ESP32-C3 SuperMini</div>
+        <div class="comp-role"><strong>The Brain:</strong> A tiny, super-fast microcomputer that reads the sensor and makes decisions in milliseconds.</div>
+      </div>
+      <div class="comp-box">
+        <div class="comp-emoji">&#128067;</div>
+        <div class="comp-name">Soil Moisture Sensor</div>
+        <div class="comp-role"><strong>The Nose / Feeler:</strong> Sticks inside the dirt to check how wet the mud is getting.</div>
+      </div>
+      <div class="comp-box">
+        <div class="comp-emoji">&#128226;</div>
+        <div class="comp-name">Active Buzzer</div>
+        <div class="comp-role"><strong>The Loud Mouth:</strong> Sounds an emergency alarm when danger is detected.</div>
+      </div>
+      <div class="comp-box">
+        <div class="comp-emoji">&#128250;</div>
+        <div class="comp-name">I2C LCD Display</div>
+        <div class="comp-role"><strong>The Message Board:</strong> Shows clear words telling everyone if the ground is safe or dangerous.</div>
+      </div>
+    </div>
+
+    <div class="card yellow">
+      <strong>&#128161; Why There is No Wi-Fi or Internet Needed:</strong>
+      <p style="font-size:8.5pt; margin-top:3px; margin-bottom:0;">
+        During huge storms and landslides, electricity wires and cell phone towers often break! If our project needed Wi-Fi, it would stop working when people need it most. Our system is <strong>100% independent</strong> and turns on in 0.1 seconds!
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: HOW IT WORKS & WIRING ==================== -->
+  <div class="page">
+    <h2>&#128295; 4. How Does It Work Inside? (The Secret Number 3700)</h2>
+    <p>
+      How does the microcomputer know when soil is dangerously wet? It uses simple numbers!
+    </p>
+
+    <div class="card blue">
+      <h3 style="color:#1e40af; margin-top:0;">The Magic Number Scale (0 to 4095):</h3>
+      <ul style="margin-left: 18px; font-size: 8.5pt;">
+        <li>When the sensor is in <strong>dry soil</strong>, it gives a very <strong>high number (around 4000)</strong>.</li>
+        <li>As water pours in, the water conducts electrical charges, causing the number to <strong>drop lower and lower</strong>!</li>
+        <li>We tested it: when mud becomes completely soaked and ready to slide, the number drops below <strong>3700</strong>!</li>
+      </ul>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Soil Condition</th>
+          <th>Sensor Reading</th>
+          <th>What the Brain Thinks</th>
+          <th>What You See &amp; Hear</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dry / Normal Dirt</strong></td>
+          <td><strong>3800 to 4095</strong></td>
+          <td>"Soil is dry. Ground is solid."</td>
+          <td>Screen: <code>NOT DETECTED</code> &bull; Buzzer: <strong>OFF (Silent)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Dangerous Waterlogged Mud</strong></td>
+          <td><strong>3700 or LOWER</strong></td>
+          <td>"DANGER! Mud is liquefying!"</td>
+          <td>Screen: <code>** DETECTED! **</code> &bull; Buzzer: <strong>BEEP! BEEP! BEEP!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>&#129692; 5. Easy Wiring Guide (Connect the Dots!)</h2>
+    <p>Here is the exact wire connection table. Just match the pin names:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Component Pin</th>
+          <th>Connects to ESP32 Pin</th>
+          <th>Wire Color Tip</th>
+          <th>What It Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LCD GND</strong></td>
+          <td><strong>GND</strong></td>
+          <td>Black / Brown</td>
+          <td>Ground (Negative power return)</td>
+        </tr>
+        <tr>
+          <td><strong>LCD VCC</strong></td>
+          <td><strong>5V</strong></td>
+          <td>Red</td>
+          <td>Powers the bright screen light</td>
+        </tr>
+        <tr>
+          <td><strong>LCD SDA</strong></td>
+          <td><strong>GPIO 8</strong></td>
+          <td>Yellow / Blue</td>
+          <td>Sends words and letters to the screen</td>
+        </tr>
+        <tr>
+          <td><strong>LCD SCL</strong></td>
+          <td><strong>GPIO 9</strong></td>
+          <td>Green / White</td>
+          <td>Clock signal to keep the letters in sync</td>
+        </tr>
+        <tr>
+          <td><strong>Soil Sensor VCC</strong></td>
+          <td><strong>3.3V or 5V</strong></td>
+          <td>Red / Orange</td>
+          <td>Powers the soil sensor probe</td>
+        </tr>
+        <tr>
+          <td><strong>Soil Sensor GND</strong></td>
+          <td><strong>GND</strong></td>
+          <td>Black / Grey</td>
+          <td>Ground</td>
+        </tr>
+        <tr>
+          <td><strong>Soil Sensor AOUT (SIG)</strong></td>
+          <td><strong>GPIO 0</strong></td>
+          <td>Any Color</td>
+          <td>Sends the moisture reading to the brain</td>
+        </tr>
+        <tr>
+          <td><strong>Buzzer (+) / SIG</strong></td>
+          <td><strong>GPIO 3</strong></td>
+          <td>Any Color</td>
+          <td>The brain turns this ON to sound the alarm</td>
+        </tr>
+        <tr>
+          <td><strong>Buzzer (-) / GND</strong></td>
+          <td><strong>GND</strong></td>
+          <td>Black</td>
+          <td>Ground</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>&#128250; 6. What Appears on the Screen</h2>
+    <div class="screen-container">
+      <div class="screen-box">
+        <div class="screen-label" style="color: #166534;">&#10004; Normal Safe Mountain</div>
+        <div class="lcd">
+          LANDSLIDE STATUS<br>
+          &nbsp;&nbsp;NOT DETECTED&nbsp;&nbsp;
+        </div>
+      </div>
+      <div class="screen-box">
+        <div class="screen-label" style="color: #dc2626;">&#9888; Dangerous Landslide Alert!</div>
+        <div class="lcd red-alert">
+          LANDSLIDE STATUS<br>
+          **&nbsp;&nbsp;DETECTED!&nbsp;&nbsp;**
+        </div>
+      </div>
+    </div>
+
+    <div class="card yellow" style="margin-top: 6px;">
+      <strong>&#128064; Student Trick:</strong> If your LCD screen is lit up but has no letters, gently turn the little blue screw on the back with a screwdriver. That adjusts the contrast so the letters pop out clearly!
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: DEMO & PRESENTATION SCRIPT ==================== -->
+  <div class="page">
+    <h2>&#127891; 7. The 1-Minute Science Fair Speech (Memorize This!)</h2>
+    <p>When the judges or teachers walk up to your project table, smile and say this confidently:</p>
+
+    <div class="speech-box">
+      <div class="speech-title">&#127897; Your Winning 60-Second Speech:</div>
+      <p style="font-style: italic; font-size: 9pt; line-height: 1.5; color: #78350f; margin-bottom: 0;">
+        "Respected judges, good morning! Have you ever wondered why hills collapse after heavy rains? In hilly regions, torrential monsoon rain fills the soil with water until it turns into heavy liquid mud, causing catastrophic landslides that destroy homes and block roads.
+        <br><br>
+        To solve this, my team and I created the <strong>Smart Landslide Early Warning System</strong>! Powered by a super-compact ESP32-C3 microcomputer, our system continuously tastes soil moisture through this probe.
+        <br><br>
+        Watch as I demonstrate: Right now, the soil is dry, so the display shows <strong>'NOT DETECTED'</strong> and the buzzer is silent. But when heavy rainfall occurs &mdash; <em>(pour water into cup)</em> &mdash; the water saturation crosses our danger threshold of 3700. Immediately, the screen warns <strong>'LANDSLIDE DETECTED'</strong> and the emergency siren sounds, giving villagers vital minutes to evacuate and save lives!
+        <br><br>
+        Best of all, it works 100% independently without needing internet or Wi-Fi, making it reliable even in remote mountain areas. Thank you! Any questions?"
+      </p>
+    </div>
+
+    <h2>&#129514; 8. How to Do the Live Demonstration in 4 Steps</h2>
+    <ol style="margin-left: 22px; font-size: 8.5pt;">
+      <li><strong>Step 1 (Dry Test):</strong> Place the soil probe into a small cup of dry sand or soil. Show the judges the screen: it clearly says <code>LANDSLIDE STATUS: NOT DETECTED</code>.</li>
+      <li><strong>Step 2 (The Explanation):</strong> Tell the judge: <em>"The brain is reading a number above 3700, so it knows the slope is safe and stable."</em></li>
+      <li><strong>Step 3 (The Rain Simulation):</strong> Take a small paper cup of water and pour about 3 tablespoons directly onto the soil around the probe.</li>
+      <li><strong>Step 4 (The Alarm Trigger):</strong> Within one second, the number plunges below 3700. The buzzer starts beeping loudly and the screen changes to <code>** DETECTED! **</code>!</li>
+    </ol>
+
+    <h2>&#127942; 9. Top 5 Questions Judges Will Ask &amp; Your Answers!</h2>
+
+    <div class="qa-box">
+      <div class="qa-q">Q1: Why did you pick the ESP32-C3 instead of an old Arduino Uno?</div>
+      <div class="qa-a"><strong>Say this:</strong> "The ESP32-C3 is much smaller, runs 10 times faster (160MHz vs 16MHz), and has a 12-bit analog converter which divides voltage into 4096 steps compared to only 1024 on Arduino, giving us 4 times higher accuracy!"</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-q">Q2: Why is the threshold set to 3700 and not 500 or 1000?</div>
+      <div class="qa-a"><strong>Say this:</strong> "Because we calibrated our sensor with real soil! In dry air, the sensor reads around 4000. When it gets soaked in wet mud, it drops to around 3400. So 3700 is the perfect midpoint to catch the danger early before the hill actually slides!"</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-q">Q3: Why doesn't the buzzer flicker on and off when the number is close to 3700?</div>
+      <div class="qa-a"><strong>Say this:</strong> "We programmed a feature called <em>hysteresis</em>! The alarm turns ON at 3700, but only turns OFF when the number climbs back above 3730. That 30-count safety buffer prevents the buzzer from making annoying clicking noises."</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-q">Q4: How can this help real mountain villages in the future?</div>
+      <div class="qa-a"><strong>Say this:</strong> "We can add a solar panel so it runs forever on hillsides, and a LoRa long-range radio to automatically beam alert messages and SMS warnings to villages up to 10 kilometers away!"</div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: PROJECT SUMMARY POSTER ==================== -->
+  <div class="page">
+    <h2>&#128203; 10. School Project Summary Chart (Printable Sheet)</h2>
+    <table style="margin-top: 10px;">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Category</th>
+          <th>Project Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Project Title</strong></td>
+          <td>Smart Landslide Early Warning &amp; Detection System</td>
+        </tr>
+        <tr>
+          <td><strong>Subject / Domain</strong></td>
+          <td>Disaster Management &bull; Environmental Science &bull; Embedded Electronics</td>
+        </tr>
+        <tr>
+          <td><strong>Microcontroller</strong></td>
+          <td>ESP32-C3 SuperMini (RISC-V 32-bit Architecture)</td>
+        </tr>
+        <tr>
+          <td><strong>Sensors Used</strong></td>
+          <td>Soil Moisture / Saturation Probe (Analog GPIO 0)</td>
+        </tr>
+        <tr>
+          <td><strong>Output Modules</strong></td>
+          <td>16&times;2 I2C Character LCD (Address 0x27) + Active Buzzer (GPIO 3)</td>
+        </tr>
+        <tr>
+          <td><strong>Threshold Value</strong></td>
+          <td><code>ADC &le; 3700</code> (Trigger Point for Hazard Alarm)</td>
+        </tr>
+        <tr>
+          <td><strong>Power Source</strong></td>
+          <td>Standard 5V USB-C Power Bank or Laptop Port</td>
+        </tr>
+        <tr>
+          <td><strong>Target Users</strong></td>
+          <td>Mountain Highway Authorities, Hillside Residents &amp; Emergency Teams</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card green" style="margin-top: 14px;">
+      <h3 style="color: #166534; margin-top: 0;">&#127881; What School Students Learn from this Project:</h3>
+      <ol style="margin-left: 18px; font-size: 8.5pt;">
+        <li><strong>Geography &amp; Earth Science:</strong> How soil pore water causes landslides and mudslides.</li>
+        <li><strong>Physics &amp; Electricity:</strong> How water changes electrical resistance and capacitance.</li>
+        <li><strong>Computer Programming:</strong> How microcontrollers read analog voltage and execute <code>if-else</code> threshold logic.</li>
+        <li><strong>Public Speaking:</strong> Confidently presenting disaster solutions to teachers and judges!</li>
+      </ol>
+    </div>
+
+    <div style="text-align: center; margin-top: 24px; padding: 14px; border: 2px dashed #94a3b8; border-radius: 10px; background: #f8fafc;">
+      <h3 style="color: #1e3a8a; margin-top: 0;">&#127775; Congratulations on Building Your Landslide Detector! &#127775;</h3>
+      <p style="font-size: 8.5pt; color: #475569; margin-bottom: 0;">
+        You have built a working embedded life-safety device that solves a real-world natural disaster problem. Good luck with your science exhibition!
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

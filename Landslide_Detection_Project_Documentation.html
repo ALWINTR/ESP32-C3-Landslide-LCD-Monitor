@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Landslide Early Warning & Detection System - Student Project Documentation</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm 14mm 16mm;
+      @bottom-right {
+        content: "Page " counter(page);
+        font-family: Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "ESP32-C3 Landslide Early Warning System - Student Project Report";
+        font-family: Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.5;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 260mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Header styling */
+    .doc-header {
+      text-align: center;
+      border-bottom: 2.5px solid #1e3a8a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .project-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .doc-title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .doc-subtitle {
+      font-size: 11pt;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .meta-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 8.5pt;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: #64748b;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    /* Section Styling */
+    h2 {
+      font-size: 13pt;
+      color: #1e3a8a;
+      border-left: 4px solid #2563eb;
+      padding-left: 8px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      color: #0f172a;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin-bottom: 8px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 8.5pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* Callout & Note boxes */
+    .callout {
+      border-left: 4px solid #0284c7;
+      background-color: #f0f9ff;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      font-size: 9pt;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .warning-box {
+      border-left: 4px solid #ef4444;
+      background-color: #fef2f2;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      font-size: 9pt;
+    }
+
+    .warning-title {
+      font-weight: 700;
+      color: #b91c1c;
+      margin-bottom: 4px;
+    }
+
+    .success-box {
+      border-left: 4px solid #10b981;
+      background-color: #ecfdf5;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      font-size: 9pt;
+    }
+
+    .success-title {
+      font-weight: 700;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8pt;
+      line-height: 1.4;
+      overflow-x: auto;
+      margin: 8px 0 12px 0;
+      border: 1px solid #334155;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #f1f5f9;
+      color: #b91c1c;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 8.5pt;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* Visual Diagram Containers */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .flow-step {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9pt;
+      font-weight: 700;
+      margin: 0 auto 6px auto;
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 8.5pt;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 7.5pt;
+      color: #64748b;
+      line-height: 1.3;
+    }
+
+    .lcd-preview {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 3px solid #475569;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'Consolas', monospace;
+      font-size: 11pt;
+      font-weight: bold;
+      letter-spacing: 2px;
+      display: inline-block;
+      margin: 6px 0;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .lcd-preview.danger {
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page">
+    <div class="doc-header">
+      <div class="project-badge">Student Science Project &amp; Mini-Capstone Documentation</div>
+      <h1 class="doc-title">Landslide Early Warning &amp; Detection System</h1>
+      <div class="doc-subtitle">Geotechnical Slope Monitoring Using ESP32-C3 RISC-V, Soil Moisture Sensing &amp; I2C LCD</div>
+    </div>
+
+    <div class="meta-box">
+      <div class="meta-item">
+        <strong>Controller</strong>
+        ESP32-C3 SuperMini (160MHz)
+      </div>
+      <div class="meta-item">
+        <strong>Sensors &amp; Actuators</strong>
+        Soil Probe + Active Buzzer
+      </div>
+      <div class="meta-item">
+        <strong>Display Unit</strong>
+        16&times;2 I2C LCD (PCF8574)
+      </div>
+      <div class="meta-item">
+        <strong>Operation Mode</strong>
+        100% Standalone (Zero-Cloud)
+      </div>
+    </div>
+
+    <h2>1. Project Overview &amp; Abstract</h2>
+    <p>
+      Landslides are severe natural disasters that occur primarily in mountainous, hilly, and cliffside regions following heavy monsoon rainfall. When rainwater infiltrates steep slopes, soil pore water pressure drastically rises, weakening the internal shear strength of the earth. This phenomenon, known as <strong>soil liquefaction and shear failure</strong>, causes massive downhill movement of mud, rock, and debris, threatening human settlements and highway transport corridors.
+    </p>
+    <p>
+      This project presents an <strong>embedded early warning disaster-alert system</strong> designed for rapid detection of imminent slope instability. Powered by an <strong>ESP32-C3 SuperMini</strong> microcontroller running on a 32-bit RISC-V architecture, the unit continuously monitors real-time soil saturation through an analog soil probe. When saturation crosses the critical landslide trigger threshold (calibrated at <code>ADC &le; 3700</code>), the system immediately issues an acoustic siren alert via an onboard buzzer and displays unambiguous alert messages on an I2C LCD.
+    </p>
+
+    <h2>2. Key Objectives &amp; Educational Value</h2>
+    <ul>
+      <li><strong>Disaster Risk Reduction:</strong> Demonstrates practical application of embedded electronics in geotechnical safety and environmental monitoring.</li>
+      <li><strong>Precision Analog Calibration:</strong> Explores the 12-bit Analog-to-Digital Converter (ADC) of the ESP32-C3, contrasting its 0&ndash;4095 range with traditional 10-bit Arduino (0&ndash;1023) systems.</li>
+      <li><strong>Noise-Free Industrial Filtering:</strong> Implements 16-sample moving averaging and a 30-count hysteresis deadband to eliminate sensor noise and prevent erratic buzzer fluttering.</li>
+      <li><strong>Clean Human-Machine Interface (HMI):</strong> Displays strict, non-technical binary status (<code>LANDSLIDE NOT DETECTED</code> vs <code>LANDSLIDE DETECTED</code>) so non-technical observers and emergency responders can assess danger instantaneously.</li>
+    </ul>
+
+    <h2>3. System Architecture &amp; Data Flow</h2>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Soil Probe</div>
+        <div class="step-desc">Measures ground water saturation via analog voltage changes.</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-title">ESP32-C3 ADC</div>
+        <div class="step-desc">12-bit ADC converts voltage to digital value (0 to 4095).</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-title">16-Sample Filter</div>
+        <div class="step-desc">Smooths sensor readings; applies hysteresis logic against 3700.</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-title">Display &amp; Siren</div>
+        <div class="step-desc">Updates 16&times;2 I2C LCD and pulses emergency buzzer on hazard.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">&#128161; Why Standalone Operation Matters in Landslide Zones</div>
+      Severe storms and landslides frequently knock down cellular towers and fiber-optic cables. A life-critical early warning system must never rely on cloud servers or Wi-Fi routers to function. This project boots in under <strong>0.1 seconds</strong> and operates 100% autonomously on local power.
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page">
+    <h2>4. Bill of Materials (Components List)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Specification / Model</th>
+          <th>Operating Voltage</th>
+          <th>Key Purpose in Project</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ESP32-C3 SuperMini</strong></td>
+          <td>32-bit RISC-V Core @ 160MHz, 4MB Flash, USB-C</td>
+          <td>3.3V Logic / 5V USB In</td>
+          <td>Central brain; handles analog sampling, hysteresis logic, and I2C driver.</td>
+        </tr>
+        <tr>
+          <td><strong>I2C 1602 LCD Display</strong></td>
+          <td>HD44780 LCD with PCF8574 I2C Backpack (Address: <code>0x27</code>)</td>
+          <td>5V VCC</td>
+          <td>Displays clean 2-line status message without cluttering technical numbers.</td>
+        </tr>
+        <tr>
+          <td><strong>Soil Moisture Sensor</strong></td>
+          <td>Capacitive v1.2 / Resistive Analog Soil Probe</td>
+          <td>3.3V &ndash; 5V DC</td>
+          <td>Detects slope water accumulation and saturated ground condition.</td>
+        </tr>
+        <tr>
+          <td><strong>Acoustic Buzzer</strong></td>
+          <td>5V / 3.3V Active Piezo Buzzer Module</td>
+          <td>3.3V &ndash; 5V DC</td>
+          <td>Emits rapid emergency siren pulses upon hazard detection.</td>
+        </tr>
+        <tr>
+          <td><strong>Breadboard &amp; Wires</strong></td>
+          <td>Mini breadboard + DuPont jumper wires</td>
+          <td>&mdash;</td>
+          <td>Solderless, modular interconnection of modules.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Complete Circuit Wiring &amp; Pin Connections</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Module Pin</th>
+          <th>ESP32-C3 Pin</th>
+          <th>Pin Function</th>
+          <th>Electrical &amp; Software Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LCD GND</strong></td>
+          <td><strong>GND</strong></td>
+          <td>System Ground</td>
+          <td>Common reference ground connection.</td>
+        </tr>
+        <tr>
+          <td><strong>LCD VCC</strong></td>
+          <td><strong>5V (VBUS)</strong></td>
+          <td>Power Supply</td>
+          <td><strong>Critical:</strong> LCD contrast requires 5V. On 3.3V, characters will be invisible.</td>
+        </tr>
+        <tr>
+          <td><strong>LCD SDA</strong></td>
+          <td><strong>GPIO 8</strong></td>
+          <td>I2C Data</td>
+          <td>Default hardware I2C Data line for ESP32-C3 (Address: <code>0x27</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>LCD SCL</strong></td>
+          <td><strong>GPIO 9</strong></td>
+          <td>I2C Clock</td>
+          <td>Default hardware I2C Clock line for ESP32-C3.</td>
+        </tr>
+        <tr>
+          <td><strong>Soil Sensor VCC</strong></td>
+          <td><strong>3.3V / 5V</strong></td>
+          <td>Sensor Power</td>
+          <td>Powers the oscillator circuit or resistor divider on the probe.</td>
+        </tr>
+        <tr>
+          <td><strong>Soil Sensor GND</strong></td>
+          <td><strong>GND</strong></td>
+          <td>Ground</td>
+          <td>Ground return for sensor circuitry.</td>
+        </tr>
+        <tr>
+          <td><strong>Soil Sensor AOUT</strong></td>
+          <td><strong>GPIO 0</strong></td>
+          <td>ADC1 Channel 0</td>
+          <td>12-bit analog input (reading ranges from 0 to 4095).</td>
+        </tr>
+        <tr>
+          <td><strong>Buzzer (+) / SIG</strong></td>
+          <td><strong>GPIO 3</strong></td>
+          <td>Digital Output</td>
+          <td>Driven HIGH/LOW in a 120ms duty cycle when landslide is detected.</td>
+        </tr>
+        <tr>
+          <td><strong>Buzzer (-) / GND</strong></td>
+          <td><strong>GND</strong></td>
+          <td>Ground</td>
+          <td>Buzzer ground return.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warning-box">
+      <div class="warning-title">&#9888; Hardware Tip: LCD Contrast Adjustment</div>
+      If the LCD backlight turns on but no text appears (or you see 16 solid white/black blocks), gently rotate the <strong>blue trimmer potentiometer</strong> on the back of the I2C backpack using a small screwdriver until the text characters become crystal clear.
+    </div>
+
+    <h2>6. Scientific Working Principle: Geotechnical Slope Failure</h2>
+    <p>
+      In soil mechanics, slope stability is evaluated using the <strong>Factor of Safety (FoS)</strong>, defined as the ratio of available shear strength to driving shear stress:
+    </p>
+    <div style="text-align: center; margin: 8px 0; font-weight: bold; font-size: 10pt; color: #1e3a8a;">
+      $$\text{Factor of Safety } (FoS) = \frac{\tau_f}{\tau_d} = \frac{c' + (\sigma - u) \tan\phi'}{\tau_d}$$
+    </div>
+    <p>
+      Where $c'$ is effective cohesion, $\sigma$ is total normal stress, $u$ is <strong>pore water pressure</strong>, and $\phi'$ is the internal friction angle. During intense rainfall, water fills the void spaces between soil grains, causing pore water pressure ($u$) to skyrocket. This dramatically reduces the effective normal stress $(\sigma - u)$, causing soil shear resistance to collapse. Once $FoS < 1.0$, gravity overcomes friction, resulting in a sudden downhill landslide.
+    </p>
+  </div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page">
+    <h2>7. Threshold Calibration &amp; Hysteresis Logic</h2>
+    <p>
+      The ESP32-C3 uses a <strong>12-bit Successive Approximation ADC</strong>, dividing the analog input voltage (0V to 3.3V) into <strong>4096 discrete steps</strong> (0 to 4095). When the capacitive probe is dry, its impedance is high, yielding a maximum voltage reading of approximately <strong>4000 &ndash; 4095</strong>. As water infiltrates the soil matrix, capacitance increases and output voltage drops significantly.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Soil Condition</th>
+          <th>Raw ADC Range</th>
+          <th>System Classification</th>
+          <th>Display Message</th>
+          <th>Buzzer Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dry / Normal Soil</strong></td>
+          <td><code>3850 &ndash; 4095</code></td>
+          <td>Safe Slope State</td>
+          <td><code>NOT DETECTED</code></td>
+          <td>Completely Silent (0V)</td>
+        </tr>
+        <tr>
+          <td><strong>Transition / Moist Soil</strong></td>
+          <td><code>3701 &ndash; 3849</code></td>
+          <td>Normal Weather Margin</td>
+          <td><code>NOT DETECTED</code></td>
+          <td>Completely Silent (0V)</td>
+        </tr>
+        <tr>
+          <td><strong>Water Saturated / Mud</strong></td>
+          <td><code>&le; 3700</code> (e.g. 1590 &ndash; 3470)</td>
+          <td><strong>Landslide Hazard Trigger</strong></td>
+          <td><code>** DETECTED! **</code></td>
+          <td><strong>120ms Rapid Siren Pulsing</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Understanding the 30-Count Hysteresis Filter</h3>
+    <p>
+      Without hysteresis, if soil moisture hovered right at the boundary (e.g., oscillating between 3699 and 3701 due to ambient electrical noise), the buzzer would rapidly click on and off in an annoying, erratic manner. To prevent this, our software implements a <strong>30-count deadband</strong>:
+    </p>
+    <ul>
+      <li><strong>Alert Activates:</strong> When sensor drops to <code>rawAdc &le; 3700</code>.</li>
+      <li><strong>Alert Clears:</strong> Only when sensor reading rises back above <code>rawAdc &gt; 3730</code> (3700 + 30).</li>
+    </ul>
+
+    <h2>8. Physical LCD Display Behavior</h2>
+    <p>
+      To prevent confusion during an emergency, the physical 16&times;2 LCD is programmed to display only clear, non-technical binary messages:
+    </p>
+
+    <div style="display: flex; gap: 20px; justify-content: center; margin: 12px 0;">
+      <div style="text-align: center;">
+        <div style="font-size: 8.5pt; font-weight: bold; color: #166534; margin-bottom: 4px;">NORMAL CONDITION (ADC &gt; 3700)</div>
+        <div class="lcd-preview">
+          [LANDSLIDE STATUS]<br>
+          [&nbsp;&nbsp;NOT DETECTED&nbsp;&nbsp;]
+        </div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 8.5pt; font-weight: bold; color: #991b1b; margin-bottom: 4px;">EMERGENCY DETECTED (ADC &le; 3700)</div>
+        <div class="lcd-preview danger">
+          [LANDSLIDE STATUS]<br>
+          [**&nbsp;&nbsp;DETECTED!&nbsp;**]
+        </div>
+      </div>
+    </div>
+
+    <h2>9. Step-by-Step Exhibition Demonstration Guide</h2>
+    <ol>
+      <li><strong>Setup the Test Slope:</strong> Fill a small plastic container or cup with dry garden soil or sand. Angle the container slightly to mimic a hillside slope.</li>
+      <li><strong>Power Up:</strong> Connect the ESP32-C3 SuperMini to a 5V power bank or laptop USB-C port. The buzzer will emit a single 80ms startup chirp to confirm hardware readiness.</li>
+      <li><strong>Verify Safe State:</strong> Insert the soil probe into the dry soil. The LCD will immediately display <code>LANDSLIDE STATUS: NOT DETECTED</code>, and the buzzer will remain silent.</li>
+      <li><strong>Simulate Monsoon Rain / Landslide:</strong> Pour 50&ndash;100ml of water slowly around the probe base to simulate heavy mountain rain.</li>
+      <li><strong>Trigger Alert:</strong> Watch the LCD switch to <code>** DETECTED! **</code> as the buzzer pulses loudly in a warning rhythm. Remove the probe or dry it with a tissue to demonstrate automatic reset once moisture normalizes.</li>
+    </ol>
+  </div>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page">
+    <h2>10. Complete Production Source Code (main.cpp)</h2>
+    <pre><code>#include &lt;Arduino.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+// ================= HARDWARE PINOUT ====================
+const int PIN_SDA          = 8; // LCD SDA (GPIO 8, fallback 4)
+const int PIN_SCL          = 9; // LCD SCL (GPIO 9, fallback 5)
+const int PIN_MOISTURE_ADC = 0; // GPIO 0: Soil Moisture Analog Sensor
+const int PIN_BUZZER       = 3; // GPIO 3: Buzzer Alarm Output
+
+// ================= DETECTION LOGIC ====================
+// Threshold = 3700:
+// When Dry (&gt; 3700): NOT DETECTED (Silent)
+// When Wet (&le; 3700): ** DETECTED! ** (Buzzer Alarm)
+const int THRESHOLD_ADC = 3700;
+const int HYSTERESIS    = 30; // Clears alert when reading rises above 3730
+
+LiquidCrystal_I2C *lcd = nullptr;
+uint8_t lcdAddr = 0;
+bool landslideDetected = false;
+unsigned long lastSensorRead = 0;
+unsigned long lastBuzzerToggle = 0;
+bool buzzerState = false;
+
+uint8_t scanI2C(int sda, int scl) {
+  Wire.end();
+  Wire.begin(sda, scl);
+  delay(50);
+  for (uint8_t addr = 1; addr &lt; 127; addr++) {
+    Wire.beginTransmission(addr);
+    if (Wire.endTransmission() == 0) return addr;
+  }
+  return 0;
+}
+
+int readSoilSensor() {
+  long sum = 0;
+  const int SAMPLES = 16;
+  for (int i = 0; i &lt; SAMPLES; i++) {
+    sum += analogRead(PIN_MOISTURE_ADC);
+    delay(2);
+  }
+  return (int)(sum / SAMPLES);
+}
+
+void updateLcdDisplay() {
+  if (lcd == nullptr) return;
+  lcd-&gt;setCursor(0, 0);
+  lcd-&gt;print("LANDSLIDE STATUS");
+  lcd-&gt;setCursor(0, 1);
+  lcd-&gt;print(landslideDetected ? "**  DETECTED! **" : "  NOT DETECTED  ");
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_BUZZER, OUTPUT);
+  digitalWrite(PIN_BUZZER, LOW);
+  analogReadResolution(12);
+
+  // Boot verification chirp
+  digitalWrite(PIN_BUZZER, HIGH);
+  delay(80);
+  digitalWrite(PIN_BUZZER, LOW);
+
+  lcdAddr = scanI2C(PIN_SDA, PIN_SCL);
+  if (lcdAddr != 0) {
+    lcd = new LiquidCrystal_I2C(lcdAddr, 16, 2);
+    lcd-&gt;init();
+    lcd-&gt;backlight();
+  }
+  updateLcdDisplay();
+}
+
+void loop() {
+  unsigned long now = millis();
+  if (now - lastSensorRead &gt;= 200) {
+    lastSensorRead = now;
+    int rawAdc = readSoilSensor();
+    bool prevDetected = landslideDetected;
+
+    if (rawAdc &le; THRESHOLD_ADC) {
+      landslideDetected = true;
+    } else if (rawAdc &gt; (THRESHOLD_ADC + HYSTERESIS)) {
+      landslideDetected = false;
+    }
+
+    if (prevDetected != landslideDetected) {
+      updateLcdDisplay();
+    }
+  }
+
+  // Emergency Siren Tone Pattern
+  if (landslideDetected) {
+    if (now - lastBuzzerToggle &gt;= 120) {
+      lastBuzzerToggle = now;
+      buzzerState = !buzzerState;
+      digitalWrite(PIN_BUZZER, buzzerState ? HIGH : LOW);
+    }
+  } else {
+    digitalWrite(PIN_BUZZER, LOW);
+  }
+}</code></pre>
+  </div>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <div class="page">
+    <h2>11. Viva Voce &amp; Science Exhibition Q&amp;A (Oral Exam Prep)</h2>
+
+    <div class="callout">
+      <div class="callout-title">Q1: Why did you choose the ESP32-C3 SuperMini over a traditional Arduino Uno?</div>
+      <strong>Answer:</strong> The ESP32-C3 SuperMini operates at 160MHz (10&times; faster than an Arduino Uno) and features a true 12-bit ADC (4096 steps vs 1024 steps) in an ultra-miniature form factor. It provides four times higher voltage resolution for detecting minute soil moisture variations while consuming significantly less power.
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Q2: What is I2C and why is the PCF8574 backpack used on the LCD?</div>
+      <strong>Answer:</strong> I2C (Inter-Integrated Circuit) is a 2-wire serial bus standard requiring only two lines: SDA (Data) and SCL (Clock). A standard 16&times;2 LCD normally requires 16 pins (at least 6 GPIOs in 4-bit mode). The PCF8574 I/O expander backpack reduces this footprint to just 2 microcontroller pins, leaving all remaining GPIOs available for sensors and alarms.
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Q3: Why was the trigger threshold set to 3700 instead of 600?</div>
+      <strong>Answer:</strong> Our empirical testing with the 12-bit ADC revealed that the sensor operates between 4095 (dry air/dry soil) and ~3400 (water-saturated mud). A threshold of 600 is only reachable on a 10-bit scale (0&ndash;1023) or under dead short conditions. Calibrating the threshold at 3700 perfectly catches the moisture transition point before catastrophic slope liquefaction occurs.
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Q4: What is the purpose of software hysteresis?</div>
+      <strong>Answer:</strong> Hysteresis introduces a 30-count deadband (alert activates at $\le$ 3700 and deactivates only at $>$ 3730). This prevents high-frequency acoustic chattering of the buzzer when sensor readings fluctuate slightly around the border value.
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Q5: How can this prototype be upgraded for large-scale real-world deployment?</div>
+      <strong>Answer:</strong> For mountain highways and remote hillside settlements:
+      <ol style="margin-top: 4px; margin-left: 18px;">
+        <li><strong>Multi-Sensor Fusion:</strong> Combine soil moisture probes with an MPU6050 accelerometer/gyroscope to detect ground tilt and seismic vibration simultaneously.</li>
+        <li><strong>Long-Range Telemetry:</strong> Integrate LoRaWAN (868/915MHz) or GSM cellular alerts to broadcast SMS warnings to downstream villages up to 10 kilometers away.</li>
+        <li><strong>Energy Harvesting:</strong> Add a 6V mini solar panel and LiFePO4 battery for perpetual, maintenance-free field operation.</li>
+      </ol>
+    </div>
+
+    <h2>12. Conclusion</h2>
+    <div class="success-box">
+      <div class="success-title">&#10004; Project Outcome</div>
+      The Landslide Early Warning System successfully demonstrates how compact, cost-effective embedded systems can provide reliable, real-time life-safety monitoring. With its 12-bit precision filtering, zero-cloud architecture, and clean 1602 LCD interface, it provides students with a complete understanding of sensor interfacing, embedded C++, and geotechnical disaster management.
+    </div>
+  </div>
+
+</body>
+</html>
